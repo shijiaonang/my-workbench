@@ -1,0 +1,139 @@
+{
+  "id": "data-model",
+  "name": "数据建模",
+  "icon": "📊",
+  "description": "留存×营收曲线拟合与看板工程化（赛几传说-微信 gid=10001）。",
+  "cols": 2,
+  "session": {
+    "sessionTitle": "数据建模",
+    "sessionId": "session-d4615f54-f82c-445d-87a6-19a6d3de663a",
+    "pinTarget": ["数据建模", "data-model", "赛几传说"]
+  },
+  "panels": [
+    {
+      "id": "dm-stack",
+      "title": "工作台资料",
+      "sub": "左侧切换 · 圆桌 / 模型 / 代码 / 记忆 / 项目 / 用法 / 链接 / 文件",
+      "type": "stack",
+      "col": 1,
+      "row": 1,
+      "w": 1,
+      "h": 1,
+      "items": [
+        {
+          "id": "roundtable",
+          "title": "圆桌讨论",
+          "icon": "🗣",
+          "panel": { "type": "roundtable" }
+        },
+        {
+          "id": "issues",
+          "title": "效果不好·原因清单",
+          "icon": "🔍",
+          "panel": {
+            "type": "view",
+            "quickLinks": [
+              { "path": "D:\\赛几建模-最新版\\模型效果不好-原因与建议.md", "title": "🔍 原因清单（主）" },
+              { "path": "D:\\赛几建模-最新版\\02_data\\snapshot_overlap_audit.json", "title": "N1/N4 实测数据" },
+              { "path": "D:\\赛几建模-最新版\\03_model\\fusion_metrics_fixed.json", "title": "N9 修正后指标" },
+              { "path": "D:\\赛几建模-最新版\\03_model\\user_metrics.json", "title": "准召/误差明细" }
+            ]
+          }
+        },
+        {
+          "id": "model",
+          "title": "模型表现",
+          "icon": "📈",
+          "panel": { "type": "modelchart" }
+        },
+        {
+          "id": "code",
+          "title": "代码",
+          "icon": "💻",
+          "panel": {
+            "type": "code",
+            "roots": [
+              { "label": "赛几建模-最新版", "path": "D:\\赛几建模-最新版" }
+            ]
+          }
+        },
+        {
+          "id": "mem",
+          "title": "场景记忆",
+          "icon": "🧠",
+          "panel": {
+            "type": "view",
+            "quickLinks": [
+              { "path": "02-场景/data-model/记忆/场景私有记忆.md", "title": "场景记忆" },
+              { "path": "02-场景/data-model/记忆/身份卡.md", "title": "身份卡" },
+              { "path": "01-共享层/待办板.md", "title": "待办板" },
+              { "path": "01-共享层/通知看板.md", "title": "通知看板" }
+            ]
+          }
+        },
+        {
+          "id": "proj",
+          "title": "项目记忆",
+          "icon": "📋",
+          "panel": {
+            "type": "view",
+            "quickLinks": [
+              { "path": "02-场景/data-model/记忆/项目记忆/dm-看板项目.md", "title": "dm-看板项目" },
+              { "path": "02-场景/data-model/记忆/项目记忆/赛几建模-进度速查.md", "title": "⚡进度速查" },
+              { "path": "02-场景/data-model/记忆/项目记忆/赛几建模全景-外部知识.md", "title": "赛几建模全景" }
+            ]
+          }
+        },
+        {
+          "id": "help",
+          "title": "怎么用",
+          "icon": "❓",
+          "panel": {
+            "type": "text",
+            "text": "# 数据建模场景\n\n- **AI 面板**（右侧）：钉在「数据建模」会话上，遇事不决会先开圆桌。\n- **圆桌讨论**：6 位专家自动讨论（最多 3 轮），结论自动写进场景记忆。\n- **模型表现**：门模型看准召、左支看准确率、金额看误差。\n- **工作台资料**（本卡）：左侧菜单切换圆桌 / 模型 / 记忆 / 项目 / 用法 / 链接 / 文件。\n\n## 工作流\n1. 每次开工先读「场景记忆」的 §〇 交接；\n2. 遇到方案选型、口径争议、有风险的改动 → 开圆桌；\n3. 干完先更新记忆再结束会话（铁律 1）。"
+          }
+        },
+        {
+          "id": "links",
+          "title": "常用链接",
+          "icon": "🔗",
+          "panel": {
+            "type": "url",
+            "links": [
+              { "title": "淋雨家的工作台（方法论出处）", "url": "https://github.com/mashanglinyu/luanyujia-workbench" },
+              { "title": "DSH 改造集市", "url": "https://www.mydsh.xyz" },
+              { "title": "作者个人站", "url": "https://linyujia.me" }
+            ]
+          }
+        },
+        {
+          "id": "files",
+          "title": "工作台文件",
+          "icon": "📁",
+          "panel": {
+            "type": "files",
+            "root": "D:\\WorkSpaces\\my-workbench"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dm-ai",
+      "title": "AI · 数据建模",
+      "sub": "遇事不决会先建议开圆桌",
+      "type": "harness",
+      "sessionTitle": "数据建模",
+      "sessionId": "session-d4615f54-f82c-445d-87a6-19a6d3de663a",
+      "pinTarget": ["数据建模", "data-model", "赛几传说"],
+      "col": 2,
+      "row": 1,
+      "w": 1,
+      "h": 1
+    }
+  ],
+  "meta": {
+    "owner": "data-model",
+    "memoryDir": "02-场景/data-model/记忆/",
+    "runtimeDir": "04-运行时/data-model/"
+  }
+}

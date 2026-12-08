@@ -1,0 +1,65 @@
+{
+  "id": "game",
+  "name": "小游戏",
+  "icon": "🎮",
+  "description": "帮我玩微信小游戏：窄高画面自适应小程序尺寸，AI 后台发消息控制不抢鼠标；规则笔记会在玩/看的过程中持续记录游戏规则。",
+  "cols": 3,
+  "session": {
+    "sessionTitle": "小游戏助手",
+    "sessionId": "session-9842f05c-a3b3-4d8a-bd97-b6b9eb5eca1c",
+    "pinTarget": [
+      "小游戏助手",
+      "game"
+    ]
+  },
+  "panels": [
+    {
+      "id": "game-stage",
+      "title": "游戏画面 · 虚拟鼠标",
+      "sub": "窄高自适应微信小程序 · 点画面即操作真实小游戏（不抢鼠标）",
+      "type": "game",
+      "col": 1,
+      "row": 1,
+      "w": 1,
+      "h": 6
+    },
+    {
+      "id": "game-ai",
+      "title": "AI · 小游戏助手",
+      "sub": "掌握全场景：看图理解规则、后台发指令、整合信息",
+      "type": "harness",
+      "sessionTitle": "小游戏助手",
+      "sessionId": "session-9842f05c-a3b3-4d8a-bd97-b6b9eb5eca1c",
+      "pinTarget": ["小游戏助手", "game"],
+      "col": 2,
+      "row": 1,
+      "w": 2,
+      "h": 4
+    },
+    {
+      "id": "game-notes",
+      "title": "规则笔记 · 闯关日志 · 怎么玩",
+      "sub": "玩或看的过程中自动记录游戏规则；交接 / 身份卡 / 说明都在这里",
+      "type": "game-notes",
+      "col": 2,
+      "row": 5,
+      "w": 2,
+      "h": 2,
+      "quickLinks": [
+        { "path": "02-场景/game/记忆/游戏规则.md", "title": "规则笔记" },
+        { "path": "02-场景/game/记忆/关卡档案.md", "title": "关卡档案" },
+        { "path": "02-场景/game/记忆/学习复盘.md", "title": "学习复盘" },
+        { "path": "02-场景/game/记忆/闯关日志.md", "title": "闯关日志" },
+        { "path": "02-场景/game/记忆/场景私有记忆.md", "title": "交接" },
+        { "path": "02-场景/game/记忆/身份卡.md", "title": "身份卡" },
+        { "path": "02-场景/game/README.md", "title": "怎么玩" }
+      ]
+    }
+  ],
+  "meta": {
+    "owner": "game",
+    "memoryDir": "02-场景/game/记忆/",
+    "runtimeDir": "04-运行时/",
+    "note": "cols=3：左列窄高画面(w1/h6)适配 409×790 竖屏小程序；右上 AI(w2/h4)；右下合并笔记面板(w2/h2)。虚拟鼠标后端 04-运行时/游戏操控.py，接口 /api/game/*。"
+  }
+}

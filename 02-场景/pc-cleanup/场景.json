@@ -1,0 +1,74 @@
+{
+  "id": "pc-cleanup",
+  "name": "本地电脑",
+  "icon": "🧹",
+  "description": "本地电脑：磁盘分区容量 + 磁盘大户排行 + 可清理体检 + 清理台账 + AI 助手（电脑清理和本机杂事）。只统计不删除。",
+  "cols": 4,
+  "session": {
+    "sessionTitle": "本地电脑",
+    "sessionId": "session-0c37a094-4251-4d26-8381-011bc0afca61",
+    "pinTarget": [
+      "本地电脑",
+      "pc-cleanup"
+    ]
+  },
+  "panels": [
+    {
+      "id": "pc-drives",
+      "title": "磁盘分区",
+      "sub": "容量和剩余空间 · 按危险度变色",
+      "type": "pc-drives",
+      "col": 1,
+      "row": 1,
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "pc-ai",
+      "title": "AI · 本地电脑",
+      "sub": "钉在这条会话上",
+      "type": "harness",
+      "sessionTitle": "本地电脑",
+      "sessionId": "session-0c37a094-4251-4d26-8381-011bc0afca61",
+      "pinTarget": [
+        "本地电脑",
+        "pc-cleanup"
+      ],
+      "col": 3,
+      "row": 1,
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "pc-toplarge",
+      "title": "磁盘大户排行",
+      "sub": "哪个目录最占地方",
+      "type": "pc-toplarge",
+      "col": 1,
+      "row": 3,
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "pc-junk",
+      "title": "可清理体检",
+      "sub": "只列清单，不删任何东西",
+      "type": "pc-junk",
+      "col": 3,
+      "row": 3,
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "pc-ledger",
+      "title": "清理台账",
+      "sub": "每次清了什么，只追加",
+      "type": "pc-ledger",
+      "file": "02-场景/pc-cleanup/记忆/清理台账.md",
+      "col": 4,
+      "row": 3,
+      "w": 1,
+      "h": 2
+    }
+  ]
+}

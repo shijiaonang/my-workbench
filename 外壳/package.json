@@ -1,0 +1,16 @@
+{
+  "name": "my-workbench-shell",
+  "version": "0.1.0",
+  "private": true,
+  "description": "李李的工作台 · Electron 桌面外壳（四场景：命令 / B站 / 自我复盘 / 本地电脑）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.2.2"
+  },
+  "engines": {
+    "node": ">=24.9"
+  }
+}

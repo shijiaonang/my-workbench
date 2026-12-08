@@ -1,0 +1,313 @@
+{
+  "generatedAt": "2026-11-13T10:09:11.402Z",
+  "models": {
+    "gate": {
+      "kind": "classification",
+      "subtype": "binary",
+      "id": "gate",
+      "name": "门模型",
+      "desc": "判断用户 7 天内会不会付费",
+      "version": "v4",
+      "created": "2026-11-05",
+      "primary": {
+        "label": "F1（阈值下）",
+        "value": 0.3479,
+        "unit": "",
+        "hint": "阈值 0.1766"
+      },
+      "precisionRecall": {
+        "threshold": 0.1766,
+        "precision": 0.3304,
+        "recall": 0.3674,
+        "f1": 0.3479,
+        "tp": 187,
+        "fp": 379,
+        "fn": 322,
+        "alerts": 566
+      },
+      "ranking": {
+        "auc": 0.9717,
+        "aucLo": 0.9626,
+        "aucHi": 0.9793,
+        "prAuc": 0.2803,
+        "prAucLo": 0.2383,
+        "prAucHi": 0.3262,
+        "prLift": 540.7,
+        "ece": 0.000043
+      },
+      "topk": [
+        {
+          "ratio": "0.1%",
+          "k": 982,
+          "recall": 0.4479,
+          "precision": 0.2322
+        },
+        {
+          "ratio": "1%",
+          "k": 9819,
+          "recall": 0.7525,
+          "precision": 0.039
+        },
+        {
+          "ratio": "10%",
+          "k": 98192,
+          "recall": 0.9352,
+          "precision": 0.0048
+        },
+        {
+          "ratio": "20%",
+          "k": 196385,
+          "recall": 0.9627,
+          "precision": 0.0025
+        }
+      ],
+      "scale": {
+        "oofN": 3428919,
+        "oofPos": 1725,
+        "testN": 981923,
+        "testPos": 509,
+        "posRate": 0.000518,
+        "train": {
+          "nTrain": 3428919,
+          "nVal": 488290,
+          "posTrain": 1725,
+          "posVal": 227
+        }
+      },
+      "config": {
+        "bestIter": 58,
+        "foldIters": [
+          84,
+          37,
+          109,
+          53,
+          19
+        ],
+        "calibration": "Platt(sigmoid)"
+      },
+      "monthly": [
+        {
+          "month": "2026-04",
+          "auc": 0.9591,
+          "prAuc": 0.3172,
+          "n": 85576,
+          "pos": 186,
+          "noise": false
+        },
+        {
+          "month": "2026-05",
+          "auc": 0.9438,
+          "prAuc": 0.2337,
+          "n": 137765,
+          "pos": 90,
+          "noise": false
+        },
+        {
+          "month": "2026-06",
+          "auc": 0.9197,
+          "prAuc": 0.3141,
+          "n": 134600,
+          "pos": 75,
+          "noise": false
+        },
+        {
+          "month": "2026-07",
+          "auc": 0.9852,
+          "prAuc": 0.3108,
+          "n": 172837,
+          "pos": 84,
+          "noise": false
+        },
+        {
+          "month": "2026-08",
+          "auc": 0.9628,
+          "prAuc": 0.2649,
+          "n": 156927,
+          "pos": 38,
+          "noise": false
+        },
+        {
+          "month": "2026-09",
+          "auc": 0.9877,
+          "prAuc": 0.3206,
+          "n": 204585,
+          "pos": 33,
+          "noise": false
+        },
+        {
+          "month": "2026-10",
+          "auc": 0.9961,
+          "prAuc": 0.101,
+          "n": 89633,
+          "pos": 3,
+          "noise": true
+        }
+      ],
+      "note": "准确率在本场景无决策意义（正样本率 0.05%，全猜不买准确率就有 99.9%）"
+    },
+    "left": {
+      "kind": "classification",
+      "subtype": "multiclass",
+      "id": "left",
+      "name": "左支 · 购买类别",
+      "desc": "预测买什么品类（5 类生产口径）",
+      "version": "v4",
+      "created": "2026-11-05",
+      "classes": [
+        "C1",
+        "C2",
+        "C345",
+        "C6",
+        "C7"
+      ],
+      "primary": {
+        "label": "宏 F1",
+        "value": 0.4894,
+        "hint": "macro-F1（5 类）"
+      },
+      "precisionRecall": {
+        "accuracy": 0.5031,
+        "precision": 0.4956,
+        "recall": 0.5172,
+        "f1": 0.4894,
+        "fWeighted": 0.5038,
+        "n": 1624
+      },
+      "ranking": {
+        "top2": 0.7346,
+        "top3": 0.8922
+      },
+      "perClass": [
+        {
+          "cls": "C1",
+          "precision": 0.5017,
+          "recall": 0.5142,
+          "f1": 0.5079,
+          "support": 282
+        },
+        {
+          "cls": "C2",
+          "precision": 0.5,
+          "recall": 0.525,
+          "f1": 0.5122,
+          "support": 280
+        },
+        {
+          "cls": "C345",
+          "precision": 0.3611,
+          "recall": 0.4756,
+          "f1": 0.4105,
+          "support": 82
+        },
+        {
+          "cls": "C6",
+          "precision": 0.7074,
+          "recall": 0.3959,
+          "f1": 0.5076,
+          "support": 629
+        },
+        {
+          "cls": "C7",
+          "precision": 0.4079,
+          "recall": 0.6752,
+          "f1": 0.5086,
+          "support": 351
+        }
+      ],
+      "test": {
+        "accuracy": 0.5157,
+        "precision": 0.511,
+        "recall": 0.5346,
+        "f1": 0.5128,
+        "fWeighted": 0.5119,
+        "n": 477,
+        "top2": 0.7736,
+        "top3": 0.9266
+      },
+      "val": {
+        "accuracy": 0.4623,
+        "f1": 0.4197,
+        "n": 212
+      },
+      "baseline": {
+        "accuracy": 0.3229,
+        "f1": 0.0976,
+        "majorClass": "C6"
+      },
+      "config": {
+        "earlyStop": "macro_f1",
+        "weight": "capped3",
+        "leaves": 63,
+        "trees": 250,
+        "foldIters": [
+          36,
+          7,
+          26,
+          48,
+          29
+        ]
+      },
+      "note": "g06 的 A_7cls/B_5cls 用了 E1/B2 配置（与 OOF 选型不一致），已弃用；本脚本按选型胜出的 E5/B3 重训并重新报告 test"
+    },
+    "amount": {
+      "kind": "regression",
+      "id": "amount",
+      "name": "金额模型",
+      "desc": "预测付费金额（右支）",
+      "version": "v4",
+      "created": null,
+      "primary": {
+        "label": "E 尺度",
+        "value": 0.849,
+        "hint": "Σ预测 / Σ实际，达标区间 [0.8, 1.2]",
+        "target": [
+          0.8,
+          1.2
+        ]
+      },
+      "errors": {
+        "log1pRmse": 1.3506,
+        "log1pMae": 1.1184,
+        "rawMae": 114.77,
+        "rawMaeUnit": "元"
+      },
+      "ranking": {
+        "spearman": 0.4817,
+        "top1pct": 0.0463,
+        "top10pct": 0.414
+      },
+      "escaleCi": {
+        "mean": 0.8627,
+        "lo": 0.6614,
+        "hi": 1.1077,
+        "sd": 0.1136
+      },
+      "val": {
+        "escale": 1.0233,
+        "spearman": 0.4843,
+        "log1pRmse": 1.3336
+      },
+      "variantB": {
+        "escale": 0.9677,
+        "spearman": 0.4483,
+        "log1pRmse": 1.4978
+      },
+      "config": {
+        "seed": 42,
+        "nTrain": 1725,
+        "nVal": 227,
+        "muBestIters": [
+          110,
+          47,
+          87,
+          154,
+          144
+        ],
+        "muMedianIter": 110,
+        "sigma2Global": 1.3463,
+        "elapsedSec": 9.1
+      },
+      "note": "val 无尾部样本（max=998），不能用来证达标"
+    }
+  }
+}

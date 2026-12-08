@@ -1,0 +1,86 @@
+{
+  "id": "养鱼",
+  "name": "养鱼",
+  "icon": "🐟",
+  "description": "QQ 养鱼健康看板：监控胖胖鱼（DeepSeek Harness 里的 QQ 机器人）的运行状态、上下文、记忆与回复管道。",
+  "cols": 5,
+  "session": {
+    "sessionTitle": "养鱼",
+    "sessionId": "session-8162de34-02fd-4a20-b742-93c20903ab9c",
+    "pinTarget": [
+      "养鱼"
+    ]
+  },
+  "panels": [
+    {
+      "id": "fish-health",
+      "title": "健康看板",
+      "sub": "健康分 · 告警 · 运行时 · 上下文 · 记忆 · 管道",
+      "type": "fishhealth",
+      "col": 1,
+      "row": 1,
+      "w": 3,
+      "h": 6
+    },
+    {
+      "id": "fish-ai",
+      "title": "AI · 养鱼",
+      "sub": "让它帮你调她、查问题、改配置",
+      "type": "harness",
+      "sessionTitle": "养鱼",
+      "sessionId": "session-8162de34-02fd-4a20-b742-93c20903ab9c",
+      "pinTarget": [
+        "养鱼"
+      ],
+      "col": 4,
+      "row": 1,
+      "w": 2,
+      "h": 6
+    },
+    {
+      "id": "fish-diary",
+      "title": "她的日记",
+      "sub": "这是她真正记住的东西（换会话也不丢）",
+      "type": "view",
+      "col": 1,
+      "row": 7,
+      "w": 3,
+      "h": 2,
+      "quickLinks": [
+        {
+          "path": "D:\\DSH-Home\\whale-work\\whale-diary.md",
+          "title": "日记"
+        },
+        {
+          "path": "D:\\DSH-Home\\whale-work\\whale-diary-private.md",
+          "title": "私密日记"
+        },
+        {
+          "path": "D:\\DSH-Home\\whale-work\\whale-rules.md",
+          "title": "规则"
+        }
+      ]
+    },
+    {
+      "id": "fish-persona",
+      "title": "人设",
+      "sub": "她是谁 · 怎么说话",
+      "type": "view",
+      "col": 4,
+      "row": 7,
+      "w": 2,
+      "h": 2,
+      "quickLinks": [
+        {
+          "path": "D:\\DSH-Home\\.bili-ai\\persona.md",
+          "title": "persona.md"
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "owner": "console",
+    "memoryDir": "02-场景/养鱼/记忆/",
+    "note": "健康数据由 02-场景/养鱼/健康数据.mjs 采集，读的是 D:\\DSH-Home 下的真实文件；server.mjs 每 60 秒自动采一次，面板每 20 秒轮询。"
+  }
+}

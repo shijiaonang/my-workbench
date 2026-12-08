@@ -1,0 +1,76 @@
+{
+  "id": "self-review",
+  "name": "自我复盘",
+  "icon": "📝",
+  "description": "自我复盘：右上角 AI 陪你写周报和复盘，左边大窗口预览（md / 图片 / 文本 / PDF），左上角浏览 自我复盘 目录的文件。",
+  "cols": 4,
+  "session": {
+    "sessionTitle": "自我复盘",
+    "sessionId": "session-4167e53d-a735-49f8-82f7-f5217437ad5e",
+    "pinTarget": [
+      "自我复盘",
+      "self-review"
+    ]
+  },
+  "panels": [
+    {
+      "id": "sr-files",
+      "title": "库",
+      "sub": "自我复盘的资料都放这儿",
+      "type": "review-files",
+      "root": "D:\\WorkSpaces\\my-workbench\\自我复盘",
+      "viewPanel": "sr-doc",
+      "col": 1,
+      "row": 1,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "sr-ai",
+      "title": "AI · 自我复盘",
+      "sub": "钉在这条会话上",
+      "type": "harness",
+      "sessionTitle": "自我复盘",
+      "sessionId": "session-4167e53d-a735-49f8-82f7-f5217437ad5e",
+      "pinTarget": [
+        "自我复盘",
+        "self-review"
+      ],
+      "col": 3,
+      "row": 1,
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "sr-doc",
+      "title": "预览",
+      "sub": "点上面「库」里的文件，在这里看",
+      "type": "review-doc",
+      "file": "自我复盘/本周.md",
+      "col": 1,
+      "row": 2,
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "sr-index",
+      "title": "复盘索引",
+      "sub": "",
+      "type": "view",
+      "col": 3,
+      "row": 3,
+      "w": 2,
+      "h": 1,
+      "quickLinks": [
+        {
+          "path": "自我复盘/README.md",
+          "title": "怎么用"
+        },
+        {
+          "path": "02-场景/self-review/记忆/场景私有记忆.md",
+          "title": "场景记忆"
+        }
+      ]
+    }
+  ]
+}

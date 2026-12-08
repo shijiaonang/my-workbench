@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>李李的工作台</title>
+  <link rel="stylesheet" href="/style.css?v=20261123-code2">
+  <!-- 代码语法高亮（本地文件，不走 CDN，断网也能用） -->
+  <link rel="stylesheet" href="/vendor/github-dark.min.css">
+  <script src="/vendor/highlight.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== 第 1 行：窗口级（品牌 + 系统状态 + 全局操作 + 窗口按钮） ===== -->
+  <div id="titlebar">
+    <div id="brand"><span class="dot"></span>李李的工作台</div>
+
+    <!-- 弹性留白：把右侧的「状态 + 操作」推到窗口右端 -->
+    <div id="tb-spacer"></div>
+
+    <div id="sysload" title="实时负载（每秒刷新）">
+      <span class="seg" data-k="cpu"><span class="lbl">CPU</span><span class="val">—</span><span class="bar"><i></i></span></span>
+      <span class="seg" data-k="gpu"><span class="lbl">GPU</span><span class="val">—</span><span class="bar"><i></i></span></span>
+      <span class="seg" data-k="mem"><span class="lbl">内存</span><span class="val">—</span><span class="bar"><i></i></span></span>
+    </div>
+
+    <div class="tb-sep"></div>
+
+    <div id="actions">
+      <button class="icon-btn" id="btn-memcheck" title="检查所有场景的记忆是否齐全">🩺</button>
+      <button class="icon-btn" id="btn-refresh" title="刷新当前场景">⟳</button>
+      <button class="icon-btn" id="btn-help" title="帮助">?</button>
+    </div>
+
+    <div id="win-controls" hidden>
+      <button id="wc-min" title="最小化">─</button>
+      <button id="wc-max" title="最大化">▢</button>
+      <button id="wc-close" class="close" title="关闭">✕</button>
+    </div>
+  </div>
+
+  <!-- ===== 第 2 行：导航级（场景标签页） ===== -->
+  <div id="navbar">
+    <span class="nb-label">场景</span>
+    <span class="nb-sep"></span>
+    <div id="tabs"></div>
+    <div id="tab-tip" hidden></div>
+    <div id="navbar-extra">
+      <span id="nb-conn" title="后端连接状态"><i class="nb-dot"></i>已连接</span>
+      <span id="nb-count" title="场景数量"></span>
+    </div>
+  </div>
+
+  <div id="scenario-root">
+    <div class="hint">加载中…</div>
+  </div>
+
+  <div id="statusbar">
+    <span id="st-scenario">—</span>
+    <span class="sep">|</span>
+    <span id="st-api">连接中…</span>
+    <span class="sep">|</span>
+    <span id="st-time"></span>
+  </div>
+
+  <script src="/app.js?v=5"></script>
+  <script src="/panellight.js"></script>
+  <script src="/sysload.js"></script>
+  <script src="/renderers-extra.js?v=2"></script>
+  <script src="/renderer-neuron.js?v=33"></script>
+  <script src="/renderer-dsh-full.js"></script>
+  <script src="/renderer-roundtable.js?v=4"></script>
+  <script src="/renderer-stack.js?v=2"></script>
+  <script src="/renderer-modelchart.js?v=3"></script>
+  <script src="/renderer-bilidaily.js?v=1"></script>
+  <script src="/renderer-fish.js?v=1"></script>
+  <script src="/renderer-ops.js?v=1"></script>
+  <script src="/renderer-code.js?v=2"></script>
+  <script src="/renderer-game.js?v=5"></script>
+  <script src="/renderer-notes.js?v=1"></script>
+  <script src="/quickchat.js?v=1"></script>
+  <script src="/layout-tracks.js?v=2"></script>
+</body>
+</html>

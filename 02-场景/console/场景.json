@@ -1,0 +1,42 @@
+{
+  "id": "console",
+  "name": "控制台",
+  "icon": "💬",
+  "description": "控制台：完整 DSH 界面直接嵌在工作台里。可以在这里自由切会话、进设置、装插件，也可以直接对 AI 说「帮我加一个场景」「把 B站面板加宽」——这条会话的工作目录就是工作台根目录，能读写 场景.json 和记忆文件。",
+  "cols": 5,
+  "session": {
+    "sessionTitle": "工作台管理",
+    "sessionId": "session-f99fafca-bfb1-45aa-8324-76300d3b8c90",
+    "pinTarget": [
+      "工作台管理",
+      "console"
+    ]
+  },
+  "panels": [
+    {
+      "id": "console-dsh",
+      "title": "DSH · 工作台管理",
+      "sub": "完整 DSH 界面 · 在这里聊天就能设置整个工作台",
+      "type": "dsh-full",
+      "col": 1,
+      "row": 1,
+      "w": 3,
+      "h": 6
+    },
+    {
+      "id": "console-ops",
+      "title": "工作台体检",
+      "sub": "快照回滚 · 铁律检查 · 身份卡指纹",
+      "type": "ops",
+      "col": 4,
+      "row": 1,
+      "w": 2,
+      "h": 6
+    }
+  ],
+  "meta": {
+    "owner": "console",
+    "memoryDir": "02-场景/console/记忆/",
+    "note": "这个场景的 cwd 必须是工作台根目录（D:\\WorkSpaces\\my-workbench），否则 AI 改不了工作台文件。"
+  }
+}

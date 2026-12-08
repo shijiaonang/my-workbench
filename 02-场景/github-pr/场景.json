@@ -1,0 +1,66 @@
+{
+  "id": "github-pr",
+  "name": "盯 PR",
+  "icon": "🔀",
+  "description": "自动盯 GitHub PR：左侧实时查 open PR，右侧预览场景记忆与通知看板。",
+  "cols": 4,
+  "session": {
+    "sessionTitle": "盯 PR",
+    "sessionId": "session-153358dd-bee1-46b6-821e-00f4c92952c2",
+    "pinTarget": ["盯 PR", "github-pr"]
+  },
+  "panels": [
+    {
+      "id": "gh-pr-list",
+      "title": "PR 列表",
+      "sub": "自动刷新（60秒）",
+      "type": "pr",
+      "refreshSec": 60,
+      "col": 1,
+      "row": 1,
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "gh-pr-ai",
+      "title": "AI · 盯 PR",
+      "sub": "钉在这条会话上",
+      "type": "harness",
+      "sessionTitle": "盯 PR",
+      "sessionId": "session-153358dd-bee1-46b6-821e-00f4c92952c2",
+      "pinTarget": ["盯 PR", "github-pr"],
+      "col": 3,
+      "row": 1,
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "gh-pr-notice",
+      "title": "通知看板",
+      "sub": "轮询到的新事件写在这里",
+      "type": "view",
+      "col": 1,
+      "row": 3,
+      "w": 2,
+      "h": 2,
+      "quickLinks": [
+        { "path": "01-共享层/通知看板.md", "title": "通知看板" },
+        { "path": "01-共享层/待办板.md", "title": "待办板" },
+        { "path": "02-场景/github-pr/记忆/场景私有记忆.md", "title": "场景记忆" },
+        { "path": "02-场景/github-pr/记忆/身份卡.md", "title": "身份卡" },
+        { "path": "总纲.md", "title": "总纲" }
+      ]
+    },
+    {
+      "id": "gh-pr-files",
+      "title": "工作台文件",
+      "sub": "点文件预览",
+      "type": "files",
+      "root": "D:\\WorkSpaces\\my-workbench",
+      "col": 3,
+      "row": 3,
+      "w": 2,
+      "h": 2
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+    "id":  "command",
+    "name":  "命令",
+    "icon":  "⚡",
+    "description":  "命令：总览场景。左上角是常驻 AI 会话「命令」，其余是记忆网络与工作台入口。",
+    "cols":  4,
+    "session":  {
+                    "sessionTitle":  "命令",
+                    "sessionId":  "session-04386b2d-0e01-45f6-ad26-e3d4b2cce452",
+                    "pinTarget":  [
+                                      "命令",
+                                      "command"
+                                  ]
+                },
+    "panels":  [
+                   {
+                       "id":  "cmd-ai",
+                       "title":  "AI · 命令",
+                       "sub":  "钉在这条会话上",
+                       "type":  "harness",
+                       "sessionTitle":  "命令",
+                       "sessionId":  "session-04386b2d-0e01-45f6-ad26-e3d4b2cce452",
+                       "pinTarget":  [
+                                         "命令",
+                                         "command"
+                                     ],
+                       "col":  3,
+                       "row":  1,
+                       "w":  2,
+                       "h":  4
+                   },
+                   {
+                       "id":  "cmd-mem",
+                       "title":  "记忆神经元",
+                       "sub":  "拖拽旋转 · 滚轮缩放 · 点节点看详情 · 搜索过滤（只读，不改任何文件）",
+                       "type":  "neuron",
+                       "col":  1,
+                       "row":  1,
+                       "w":  2,
+                       "h":  4
+                   },
+                   {
+                       "id":  "cmd-todo",
+                       "title":  "跨场景派单",
+                       "sub":  "下一轮要谁做什么",
+                       "type":  "view",
+                       "col":  1,
+                       "row":  5,
+                       "w":  2,
+                       "h":  1,
+                       "quickLinks":  [
+                                          {
+                                              "path":  "01-共享层/待办板.md",
+                                              "title":  "待办板"
+                                          },
+                                          {
+                                              "path":  "01-共享层/通知看板.md",
+                                              "title":  "通知看板"
+                                          }
+                                      ]
+                   },
+                   {
+                       "id":  "cmd-files",
+                       "title":  "工作台文件",
+                       "sub":  "点文件夹进入",
+                       "type":  "files",
+                       "root":  "D:\\WorkSpaces\\my-workbench",
+                       "col":  3,
+                       "row":  5,
+                       "w":  2,
+                       "h":  1
+                   }
+               ]
+}
