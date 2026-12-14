@@ -61,9 +61,19 @@ cordis.yml
 # 临时测试 / 诊断脚本、调试残留
 _test-app.mjs
 _st*.mjs
+_u*.mjs
+_v.mjs
 *.debugbak
 *.bak-*
 外壳/备份-*/
+
+# 本次诊断产生的浏览器缓存目录（1184 个文件 / 107 MB，含 Chrome profile）
+04-运行时/.chrome-tidy*/
+04-运行时/.chrome-tidy/
+
+# 机器本地状态数据（会随时间变化，不是代码）
+02-场景/养鱼/健康数据.json
+外壳/data/window-state.json
 
 # 私人二维码
 02-场景/养鱼/当前二维码*.png

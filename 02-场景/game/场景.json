@@ -54,12 +54,39 @@
         { "path": "02-场景/game/记忆/身份卡.md", "title": "身份卡" },
         { "path": "02-场景/game/README.md", "title": "怎么玩" }
       ]
+    },
+    {
+      "id": "tidy-stage",
+      "title": "明星整理师 · 虚拟鼠标",
+      "sub": "独立后台 Chrome + CDP · 点画面即操作网页游戏（不占你的浏览器）",
+      "type": "tidy",
+      "col": 1,
+      "row": 7,
+      "w": 1,
+      "h": 6
+    },
+    {
+      "id": "tidy-notes",
+      "title": "整理师笔记 · 关卡 · 日志",
+      "sub": "与贪吃小萌物完全分开的另一套记录（tidy 前缀）",
+      "type": "game-notes",
+      "col": 2,
+      "row": 7,
+      "w": 2,
+      "h": 6,
+      "quickLinks": [
+        { "path": "02-场景/game/记忆/tidy游戏规则.md", "title": "规则笔记" },
+        { "path": "02-场景/game/记忆/tidy关卡档案.md", "title": "关卡档案" },
+        { "path": "02-场景/game/记忆/tidy闯关日志.md", "title": "闯关日志" },
+        { "path": "02-场景/game/记忆/tidy学习复盘.md", "title": "学习复盘" },
+        { "path": "02-场景/game/记忆/tidy身份卡.md", "title": "身份卡" }
+      ]
     }
   ],
   "meta": {
     "owner": "game",
     "memoryDir": "02-场景/game/记忆/",
     "runtimeDir": "04-运行时/",
-    "note": "cols=3：左列窄高画面(w1/h6)适配 409×790 竖屏小程序；右上 AI(w2/h4)；右下合并笔记面板(w2/h2)。虚拟鼠标后端 04-运行时/游戏操控.py，接口 /api/game/*。"
+    "note": "cols=3。上区=微信小游戏(贪吃小萌物)：左列窄高画面(w1/h6)、右上AI(w2/h4)、右下笔记(w2/h2)。下区=网页游戏(明星整理师)：左列画面(w1/h6)、右侧笔记(w2/h2)，记录全部用 tidy 前缀，与微信那套零交叉。两套后端：04-运行时/游戏操控.py（Win32 PostMessage）、04-运行时/整理师.py（headless Chrome + CDP）。"
   }
 }

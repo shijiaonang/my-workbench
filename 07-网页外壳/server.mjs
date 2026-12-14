@@ -94,6 +94,21 @@ function stopGameStream() {
   }
 }
 
+// === 明星整理师（tidyroom）：独立一套，和上面的微信小游戏零共享 ===
+const TIDY_ENGINE = join(WORKBENCH_ROOT, '04-运行时', '整理师.py');
+const TIDY_FRAME_FILE = join(__dirname, 'data', 'tidy-frame.png');
+const TIDY_URL = 'https://game.wonderstar.net/tidyRoom/001003001/1.0.2/index.html';
+let tidyStreamProc = null;
+const tidyEvents = [];
+let tidyFrameW = 0, tidyFrameH = 0, tidyFrameNo = 0, tidyFrameAt = 0;
+function tidyBroadcast(obj) {
+  const data = `data: ${JSON.stringify(obj)}\n\n`;
+  for (let i = tidyEvents.length - 1; i >= 0; i--) {
+    try { tidyEvents[i].write(data); }
+    catch { tidyEvents.splice(i, 1); }
+  }
+}
+
 // ---------- MIME ----------
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -1499,6 +1514,155 @@ const server = createServer(async (req, res) => {
     //     活跃 < 30 分钟  → level 2（温）
     //     活跃 < 6 小时   → level 1（暗）
     //     更久            → level 0（静）
+    // ============ 明星整理师（tidyroom）：独立 Chrome + CDP ============
+    // 与微信小游戏完全独立：自己的引擎、自己的帧文件、自己的 SSE 频道、自己的日志。
+    // 原理：headless Chrome 常驻跑页面，CDP 截图 / 派发鼠标事件，全程不碰真实鼠标。
+
+    /** 整理师：帧文件（PNG，由常驻 stream 进程写） */
+    if (path === '/api/tidy/frame') {
+      const f = TIDY_FRAME_FILE;
+      if (!existsSync(f)) return json(res, { ok: false, error: '还没有画面，先点「启动」' }, 404);
+      const st = statSync(f);
+      const cur = Math.round(st.mtimeMs);
+      if (tidyFrameAt !== cur) { tidyFrameAt = cur; tidyFrameNo++; }
+      if (req.headers['if-none-match'] === '"' + cur + '"') {
+        res.writeHead(304, { 'Cache-Control': 'no-store', ETag: '"' + cur + '"' });
+        return res.end();
+      }
+      res.writeHead(200, {
+        'Content-Type': 'image/png',
+        'Content-Length': st.size,
+        'Cache-Control': 'no-store, no-cache, must-revalidate',
+        'X-Tidy-Width': String(tidyFrameW || 0),
+        'X-Tidy-Height': String(tidyFrameH || 0),
+        'X-Tidy-At': String(tidyFrameAt),
+        ETag: '"' + cur + '"',
+      });
+      return createReadStream(f).pipe(res);
+    }
+
+    /** 整理师：Screenshot base64（给 AI 看图） */
+    if (path === '/api/tidy/snapshot') {
+      const f = TIDY_FRAME_FILE;
+      if (!existsSync(f)) return json(res, { ok: false, error: '还没有画面，先点「启动」' }, 404);
+      const buf = readFileSync(f);
+      return json(res, { ok: true, width: tidyFrameW || 0, height: tidyFrameH || 0, base64: buf.toString('base64'), mime: 'image/png' });
+    }
+
+    /** 整理师：当前状态 */
+    if (path === '/api/tidy/current') {
+      return json(res, {
+        ok: true,
+        running: !!tidyStreamProc,
+        streamOn: !!tidyStreamProc,
+        url: TIDY_URL,
+        width: tidyFrameW || 0,
+        height: tidyFrameH || 0,
+      });
+    }
+
+    /** 整理师：启动（Chrome + 常驻抓帧） */
+    if (path === '/api/tidy/start' && req.method === 'POST') {
+      let body = '';
+      for await (const chunk of req) body += chunk;
+      let p = {};
+      try { p = JSON.parse(body || '{}'); } catch {}
+      const url = String(p.url || TIDY_URL);
+      const r0 = await runPyJson(TIDY_ENGINE, ['start', '--url', url], { timeoutMs: 60000 });
+      if (!r0.ok || !r0.data || !r0.data.ok) {
+        return json(res, { ok: false, error: (r0.data && r0.data.error) || r0.error || '启动失败' }, 500);
+      }
+      tidyFrameW = r0.data.w || 0; tidyFrameH = r0.data.h || 0;
+      if (!tidyStreamProc) {
+        try {
+          tidyStreamProc = spawn(GAME_PY, [TIDY_ENGINE, 'stream', '--fps', '8', '--out', TIDY_FRAME_FILE], {
+            cwd: WORKBENCH_ROOT, windowsHide: true, stdio: 'ignore',
+          });
+          tidyStreamProc.__fps = 8;
+          tidyStreamProc.on('exit', () => {
+            tidyStreamProc = null;
+            tidyBroadcast({ type: 'stream', on: false });
+          });
+          tidyStreamProc.unref();
+          tidyBroadcast({ type: 'stream', on: true });
+        } catch { /* 起不来就退回单帧 */ }
+      }
+      return json(res, { ok: true, ...(r0.data || {}) });
+    }
+
+    /** 整理师：停止 */
+    if (path === '/api/tidy/stop' && req.method === 'POST') {
+      if (tidyStreamProc) { try { tidyStreamProc.kill(); } catch {} tidyStreamProc = null; }
+      const r = await runPyJson(TIDY_ENGINE, ['stop'], { timeoutMs: 15000 });
+      tidyBroadcast({ type: 'stream', on: false });
+      return json(res, { ok: true });
+    }
+
+    /** 整理师：发动作（点击 / 拖拽），并广播给面板画虚拟鼠标 */
+    if (path === '/api/tidy/action' && req.method === 'POST') {
+      let body = '';
+      for await (const chunk of req) body += chunk;
+      let p = {};
+      try { p = JSON.parse(body || '{}'); } catch { return json(res, { ok: false, error: 'body 不是合法 JSON' }, 400); }
+      const op = String(p.op || 'click');
+      let args, note;
+      if (op === 'drag') {
+        args = ['drag', '--x1', String(p.x1), '--y1', String(p.y1), '--x2', String(p.x2), '--y2', String(p.y2)];
+        note = { op: 'drag', xy: [Number(p.x1), Number(p.y1)], to: [Number(p.x2), Number(p.y2)] };
+      } else {
+        args = ['click', '--x', String(p.x), '--y', String(p.y)];
+        note = { op: 'click', xy: [Number(p.x), Number(p.y)] };
+      }
+      const r = await runPyJson(TIDY_ENGINE, args, { timeoutMs: 15000 });
+      if (r.ok && r.data && r.data.ok) tidyBroadcast({ type: 'ai-action', ...note });
+      return json(res, r.ok ? r.data : { ok: false, error: r.error }, r.ok ? 200 : 500);
+    }
+
+    /** 整理师：SSE（AI 动作回显） */
+    if (path === '/api/tidy/events') {
+      res.writeHead(200, {
+        'Content-Type': 'text/event-stream',
+        'Cache-Control': 'no-store',
+        Connection: 'keep-alive',
+      });
+      res.write('retry: 2000\n\n');
+      tidyEvents.push(res);
+      if (tidyStreamProc) tidyBroadcast({ type: 'stream', on: true });
+      req.on('close', () => {
+        const i = tidyEvents.indexOf(res);
+        if (i >= 0) tidyEvents.splice(i, 1);
+      });
+      return;
+    }
+
+    /** 整理师：读/写闯关日志（独立文件，tidy 前缀） */
+    if (path === '/api/tidy/log') {
+      const file = join(WORKBENCH_ROOT, '02-场景', 'game', '记忆', 'tidy闯关日志.md');
+      if (req.method === 'POST') {
+        let body = '';
+        for await (const chunk of req) body += chunk;
+        let p = {};
+        try { p = JSON.parse(body || '{}'); } catch { return json(res, { ok: false, error: 'body 不是合法 JSON' }, 400); }
+        const line = String(p.line || '').trim();
+        if (!line) return json(res, { ok: false, error: '缺少 line' }, 400);
+        try {
+          mkdirSync(dirname(file), { recursive: true });
+          const stamp = new Date().toLocaleString('zh-CN', { hour12: false });
+          const prev = existsSync(file) ? readFileSync(file, 'utf8').replace(/^\uFEFF/, '') : '# 明星整理师 · 闯关日志\n\n';
+          writeFileSync(file, prev + `- ${stamp}｜${line}\n`, 'utf8');
+          return json(res, { ok: true, file: '02-场景/game/记忆/tidy闯关日志.md' });
+        } catch (e) {
+          return json(res, { ok: false, error: '写日志失败：' + e.message }, 500);
+        }
+      }
+      try {
+        const txt = existsSync(file) ? readFileSync(file, 'utf8').replace(/^\uFEFF/, '') : '';
+        return json(res, { ok: true, text: txt, file: '02-场景/game/记忆/tidy闯关日志.md' });
+      } catch (e) {
+        return json(res, { ok: false, error: e.message }, 500);
+      }
+    }
+
     // ============ 微信小游戏场景（game）============
     // 三个接口：列窗口 / 抓帧 / 发虚拟鼠标动作。
     // 全部走 04-运行时/游戏操控.py（ctypes + Win32，无需 pywin32）。
@@ -2282,8 +2446,8 @@ const server = createServer(async (req, res) => {
       '/api/scenarios', '/api/health', '/api/sys/', '/api/file', '/api/list',
       '/api/raw', '/api/open', '/api/office2pdf', '/api/pr/',
       '/api/memory/', '/api/pc/', '/api/dsh/',
-      '/api/roundtable/', '/api/fish/', '/api/game/',
-      '/api/game/events',
+      '/api/roundtable/', '/api/fish/', '/api/game/', '/api/tidy/',
+      '/api/game/events', '/api/tidy/events',
     ];
 
     const isDshRootPath = DSH_ROOT_PREFIXES.some((p) => path.startsWith(p))
